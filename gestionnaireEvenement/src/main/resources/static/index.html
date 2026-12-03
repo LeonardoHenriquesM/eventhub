@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>EventHub</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<h1>EventHub</h1>
+<p>
+    <a href="/swagger-ui.html">Swagger UI</a> |
+    <a href="/h2-console/">Base de données H2</a>
+</p>
+
+<div class="carte">
+    <h3 style="color: #d4af37; margin-bottom: 1rem;">Ajouter un événement</h3>
+    <form id="formulaire">
+        <input type="text" id="titre" placeholder="Titre" required>
+        <input type="text" id="description" placeholder="Description">
+        <input type="date" id="date" required>
+        <input type="number" id="prix" step="0.01" placeholder="Prix (€)" required>
+        <select id="statut">
+            <option value="disponible">Disponible</option>
+            <option value="complet">Complet</option>
+            <option value="annule">Annulé</option>
+        </select>
+        <button type="submit">Créer</button>
+    </form>
+</div>
+
+<h2>Événements à l'affiche</h2>
+<div id="liste-evenements"></div>
+
+<script>
+    // afficher les événements
+    async function afficherEvenements() {
+        const reponse = await fetch('/api/v1/evenements');
+        const resultat = await reponse.json();
+        const evenements = resultat.donnees;
+
+        const zoneListe = document.getElementById('liste-evenements');
+        zoneListe.innerHTML = '';
+
+        if (evenements.length === 0) {
+            zoneListe.innerHTML = '<p style="color: #a1a1aa;">Aucun événement pour le moment.</p>';
+            return;
+        }
+
+        for (let i = 0; i < evenements.length; i++) {
+            const evenement = evenements[i];
+            const reponseCom = await fetch('/api/v1/events/' + evenement.id + '/comments');
+            const resultatCom = await reponseCom.json();
+            const commentaires = resultatCom.donnees || resultatCom || [];
+            let htmlCommentaires = '';
+
+            for (let j = 0; j < commentaires.length; j++) {
+                const commentaire = commentaires[j];
+                htmlCommentaires +=
+                    '<div class="ligne-commentaire">' +
+                    '<span><strong>' + commentaire.auteur + ' :</strong> ' + commentaire.contenu + '</span>' +
+                    '<button class="bouton-supprimer-petit" onclick="supprimerCommentaire(' + commentaire.id + ')">X</button>' +
+                    '</div>';
+            }
+
+            zoneListe.innerHTML +=
+                '<div class="carte-evenement">' +
+                '<div>' +
+                '<div class="haut-carte">' +
+                '<h3>' + evenement.titre + '</h3>' +
+                '<span class="badge">' + evenement.status + '</span>' +
+                '</div>' +
+                '<p class="description-evenement">' + (evenement.description || 'Aucune description.') + '</p>' +
+                '</div>' +
+                '<div>' +
+                '<div class="infos-evenement">' +
+                '<span>📅 ' + evenement.dateEvenement + '</span>' +
+                '<span class="prix">' + evenement.prix + ' €</span>' +
+                '</div>' +
+                '<details class="zone-commentaires">' +
+                '<summary>Commentaires (' + commentaires.length + ')</summary>' +
+                '<div class="contenu-commentaires">' +
+                htmlCommentaires +
+                '<form class="formulaire-commentaire" onsubmit="ajouterCommentaire(event, ' + evenement.id + ')">' +
+                '<input type="text" id="auteur-' + evenement.id + '" placeholder="Auteur" required>' +
+                '<input type="text" id="contenu-' + evenement.id + '" placeholder="Commentaire" required>' +
+                '<button type="submit">Envoyer</button>' +
+                '</form>' +
+                '</div>' +
+                '</details>' +
+                '<button class="bouton-supprimer" onclick="supprimerEvenement(' + evenement.id + ')">Supprimer</button>' +
+                '</div>' +
+                '</div>';
+        }
+    }
+    // créer un événement
+    const formulaire = document.getElementById('formulaire');
+    formulaire.addEventListener('submit', async function(evenementFormulaire) {
+        evenementFormulaire.preventDefault();
+
+        const nouvelEvenement = {
+            titre: document.getElementById('titre').value,
+            description: document.getElementById('description').value,
+            dateEvenement: document.getElementById('date').value,
+            prix: parseFloat(document.getElementById('prix').value),
+            status: document.getElementById('statut').value
+        };
+
+        await fetch('/api/v1/evenements', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(nouvelEvenement)
+        });
+
+        formulaire.reset();
+        await afficherEvenements();
+    });
+
+    // supp un événement
+    async function supprimerEvenement(id) {
+        await fetch('/api/v1/evenements/' + id, {
+            method: 'DELETE'
+        });
+        await afficherEvenements();
+    }
+
+    // ajout et supp d'un commentaire
+    async function ajouterCommentaire(evenementFormulaire, idEvenement) {
+        evenementFormulaire.preventDefault();
+
+        const nouveauCommentaire = {
+            auteur: document.getElementById('auteur-' + idEvenement).value,
+            contenu: document.getElementById('contenu-' + idEvenement).value
+        };
+
+        await fetch('/api/v1/events/' + idEvenement + '/comments', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(nouveauCommentaire)
+        });
+
+        await afficherEvenements();
+    }
+
+    async function supprimerCommentaire(idCommentaire) {
+        await fetch('/api/v1/comments/' + idCommentaire, {
+            method: 'DELETE'
+        });
+        await afficherEvenements();
+    }
+
+    // afficher la liste
+    afficherEvenements();
+</script>
+
+</body>
+</html>

@@ -1,10 +1,10 @@
-package groupe13.esgi.eventhub;
+package groupe13.esgi.gestionnaireEvenement;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class EventhubApplicationTests {
+class GestionnaireEvenementsApplicationTests {
 
 	@Test
 	void contextLoads() {

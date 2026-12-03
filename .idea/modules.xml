@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/eventhub.iml" filepath="$PROJECT_DIR$/.idea/eventhub.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/gestionnaireEvenement.iml" filepath="$PROJECT_DIR$/.idea/gestionnaireEvenement.iml" />
     </modules>
   </component>
 </project>
