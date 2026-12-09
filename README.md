@@ -10,4 +10,4 @@ Une api rest dev avec spring boot pour la gestion d'événements.
 
 ## Pour lancer le projet
 1. Démarrer l'appli dans le fichier `GestionnaireEvenementsApplication`.
-2. Utiliser l'interface de swagger pour les tests : `http://localhost:8080/swagger-ui/index.html`
+2. Utiliser l'index ou l'interface swagger pour les tests : `http://localhost:8080/index.html` / `http://localhost:8080/swagger-ui/index.html`
