@@ -24,7 +24,7 @@ public class CommentaireController {
         return ResponseEntity.ok(ReponseApi.de("Liste des commentaires", comments));
     }
 
-    @PostMapping("/evenenement/{evenementId}/commentaire")
+    @PostMapping("/evenement/{evenementId}/commentaire")
     public ResponseEntity<ReponseApi<CommentaireDTO>> create(
             @PathVariable Long evenementId,
             @Valid @RequestBody CommentaireDTO dto) {
