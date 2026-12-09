@@ -1,0 +1,35 @@
+  Enum evenement_statut {
+    disponible
+    complet
+    annule
+  }
+
+  Table evenement {
+    id bigint [primary key, increment]
+    titre varchar [not null]
+    description varchar
+    date_evenement date [not null]
+    prix double [not null, note: 'Doit être >= 0 (validé dans le DTO)']
+    status evenement_statut [note: 'Stocké en texte (EnumType.STRING)']
+  }
+
+  Table evenement_commentaire {
+    id bigint [primary key, increment]
+    auteur varchar [not null]
+    contenu varchar [not null]
+    evenement_id bigint [not null]
+  }
+
+  Ref evenement_commentaires: evenement_commentaire.evenement_id > evenement.id [delete: cascade]
+
+  Records evenement(id, titre, description, date_evenement, prix, status) {
+    1, 'Concert de jazz', 'Soirée au club', '2026-12-20', 25.0, 'disponible'
+    2, 'Conférence Spring', 'Talk sur Spring Boot', '2027-01-15', 0.0, 'complet'
+    3, 'Match de foot', null, '2027-02-03', 15.5, 'annule'
+  }
+
+  Records evenement_commentaire(id, auteur, contenu, evenement_id) {
+    1, 'Alice', 'Hâte d\'y être !', 1
+    2, 'Bob', 'Super conférence', 2
+    3, 'Candice', 'Dommage que ce soit annulé', 3
+  }
