@@ -9,6 +9,9 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+import java.util.HashSet;
+import java.util.Set;
+
 @Entity
 @Table(name = "evenement")
 @Getter
@@ -46,5 +49,8 @@ public class Evenement {
         comments.remove(comment);
         comment.setEvenement(null);
     }
+
+    @ManyToMany(mappedBy = "evenements")
+    private Set<Utilisateur> participants = new HashSet<>();
 
 }
