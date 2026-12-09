@@ -13,5 +13,5 @@ public record EvenementDTO(
         String description,
         @NotNull(message = "Date obligée") LocalDate dateEvenement,
         @PositiveOrZero(message = "Écrivez un prix valide") double prix,
-        @NotNull(message = "Statut obligé") EvenementStatut statut
+        @NotNull(message = "Statut obligé") EvenementStatut status
 ) {}
