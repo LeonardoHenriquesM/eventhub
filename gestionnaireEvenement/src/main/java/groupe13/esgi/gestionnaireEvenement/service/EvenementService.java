@@ -3,12 +3,14 @@ package groupe13.esgi.gestionnaireEvenement.service;
 import groupe13.esgi.gestionnaireEvenement.dto.EvenementDTO;
 import groupe13.esgi.gestionnaireEvenement.exception.ExceptionRessourcePasTrouve;
 import groupe13.esgi.gestionnaireEvenement.model.Evenement;
+import groupe13.esgi.gestionnaireEvenement.model.Utilisateur;
 import groupe13.esgi.gestionnaireEvenement.repository.EvenementRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.HashSet;
 import java.util.List;
 
 @Slf4j
@@ -34,10 +36,14 @@ public class EvenementService {
 
     @Transactional
     public void delete(Long id) {
-        if (evenementRepository.existsById(id)){
-            evenementRepository.deleteById(id);
+        Evenement evenement = evenementRepository.findById(id)
+                .orElseThrow(() -> new ExceptionRessourcePasTrouve("L'id permet pas de trouver l'événement" + id));
+
+        // On efface les inscriptions avant de supprimer l'événement (copie car on modifie la liste en la parcourant)
+        for (Utilisateur u : new HashSet<>(evenement.getParticipants())) {
+            u.desinscrire(evenement);
         }
-        else throw new ExceptionRessourcePasTrouve("L'id permet pas de trouver l'événement" + id);
+        evenementRepository.delete(evenement);
     }
 
     @Transactional
