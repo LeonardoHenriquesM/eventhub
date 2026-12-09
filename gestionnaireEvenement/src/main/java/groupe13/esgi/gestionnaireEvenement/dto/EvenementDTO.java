@@ -5,9 +5,9 @@ import java.time.LocalDate;
 
 public record EvenementDTO(
         Long id,
-        String titre,
+        @NotBlank(message = "Titre obligé") String titre,
         String description,
-        LocalDate dateEvenement,
-        double prix,
-        EvenementStatut status
+        @NotNull(message = "Date obligée") LocalDate dateEvenement,
+        @PositiveOrZero(message = "Écrivez un prix valide") double prix,
+        @NotNull(message = "Statut obligé") EvenementStatut statut
 ) {}

@@ -28,6 +28,12 @@ public class EvenementController {
         return ResponseEntity.ok(ReponseApi.de("Liste récupérée", events));
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<ReponseApi<EvenementDTO>> getById(@PathVariable Long id) {
+        EvenementDTO event = service.findById(id);
+        return ResponseEntity.ok(ReponseApi.de("Événement récupéré", event));
+    }
+
     @PostMapping
     public ResponseEntity<ReponseApi<EvenementDTO>> create(@Valid @RequestBody EvenementDTO dto) {
         EvenementDTO created = service.create(dto);

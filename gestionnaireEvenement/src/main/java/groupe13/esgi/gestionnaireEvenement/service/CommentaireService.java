@@ -45,6 +45,23 @@ public class CommentaireService {
     }
 
     @Transactional
+    public CommentaireDTO update(Long id, CommentaireDTO dto) {
+        EvenementCommentaire commentaire = commentaireRepository.findById(id)
+                .orElseThrow(() -> new ExceptionRessourcePasTrouve("Commentaire introuvable : " + id));
+
+        commentaire.setAuteur(dto.auteur());
+        commentaire.setContenu(dto.contenu());
+
+        if (dto.evenementId() != null) {
+            Evenement evenement = evenementRepository.findById(dto.evenementId())
+                    .orElseThrow(() -> new ExceptionRessourcePasTrouve("Événement introuvable : " + dto.evenementId()));
+            commentaire.setEvenement(evenement);
+        }
+
+        return toDTO(commentaireRepository.save(commentaire));
+    }
+
+    @Transactional
     public void delete(Long id) {
         if (!commentaireRepository.existsById(id)) {
             throw new ExceptionRessourcePasTrouve("Commentaire introuvable avec l'id : " + id);

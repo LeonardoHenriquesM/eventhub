@@ -9,9 +9,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @OpenAPIDefinition(
 		info = @Info(
 
-				title = "API EventHub Projet SpringBoot",
+				title = "API gestionnaire d'evenements projet SpringBoot",
 				version = "1.0",
-				description = "API simple de gestion d'événements avec des commentaires (Grp 13)"
+				description = "API de gestion d'événements avec des commentaires (Grp 13)"
 
 		)
 )

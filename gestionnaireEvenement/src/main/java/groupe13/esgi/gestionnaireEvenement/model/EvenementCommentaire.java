@@ -24,6 +24,6 @@ public class EvenementCommentaire {
     private String contenu;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "event_id", nullable = false)
+    @JoinColumn(name = "evenement_id", nullable = false)
     private Evenement evenement;
 }

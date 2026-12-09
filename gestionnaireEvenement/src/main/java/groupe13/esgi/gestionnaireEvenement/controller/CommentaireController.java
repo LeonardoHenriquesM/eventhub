@@ -18,25 +18,30 @@ public class CommentaireController {
 
     private final CommentaireService commentaireService;
 
-    // Lister les coms d'un évenement GET /api/v1/events/{evenementId}/comments
-    @GetMapping("/events/{evenementId}/comments")
+    @GetMapping("/evenement/{evenementId}/commentaire")
     public ResponseEntity<ReponseApi<List<CommentaireDTO>>> findByEvenementId(@PathVariable Long evenementId) {
         List<CommentaireDTO> comments = commentaireService.findByEvenementId(evenementId);
         return ResponseEntity.ok(ReponseApi.de("Liste des commentaires", comments));
     }
 
-    // Ajouter un commentaire à un événement POST /api/v1/events/{evenementId}/comments
-    @PostMapping("/events/{evenementId}/comments")
+    @PostMapping("/evenenement/{evenementId}/commentaire")
     public ResponseEntity<ReponseApi<CommentaireDTO>> create(
             @PathVariable Long evenementId,
             @Valid @RequestBody CommentaireDTO dto) {
         CommentaireDTO created = commentaireService.create(evenementId, dto);
-        URI location = URI.create("/api/v1/comments/" + created.id());
+        URI location = URI.create("/api/v1/commentaire/" + created.id());
         return ResponseEntity.created(location).body(ReponseApi.de("Commentaire ajouté", created));
     }
 
-    // Supprimer le commentaire d'un événement DELETE /api/v1/comments/{id}
-    @DeleteMapping("/comments/{id}")
+    @PutMapping("/commentaire/{id}")
+    public ResponseEntity<ReponseApi<CommentaireDTO>> update(
+            @PathVariable Long id,
+            @Valid @RequestBody CommentaireDTO dto) {
+        CommentaireDTO updated = commentaireService.update(id, dto);
+        return ResponseEntity.ok(ReponseApi.de("Commentaire mis à jour", updated));
+    }
+
+    @DeleteMapping("/commentaire/{id}")
     public ResponseEntity<ReponseApi<Void>> delete(@PathVariable Long id) {
         commentaireService.delete(id);
         return ResponseEntity.ok(ReponseApi.de("Commentaire supprimé", null));
