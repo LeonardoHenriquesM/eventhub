@@ -33,6 +33,13 @@
 <div id="liste-evenements"></div>
 
 <script>
+    // échapper le texte avant de l'afficher (contre les failles XSS)
+    function echapper(texte) {
+        const div = document.createElement('div');
+        div.textContent = texte == null ? '' : texte;
+        return div.innerHTML;
+    }
+
     // afficher les événements
     async function afficherEvenements() {
         const reponse = await fetch('/api/v1/evenements');
@@ -58,7 +65,7 @@
                 const commentaire = commentaires[j];
                 htmlCommentaires +=
                     '<div class="ligne-commentaire">' +
-                    '<span><strong>' + commentaire.auteur + ' :</strong> ' + commentaire.contenu + '</span>' +
+                    '<span><strong>' + echapper(commentaire.auteur) + ' :</strong> ' + echapper(commentaire.contenu) + '</span>' +
                     '<button class="bouton-supprimer-petit" onclick="supprimerCommentaire(' + commentaire.id + ')">X</button>' +
                     '</div>';
             }
@@ -67,10 +74,10 @@
                 '<div class="carte-evenement">' +
                 '<div>' +
                 '<div class="haut-carte">' +
-                '<h3>' + evenement.titre + '</h3>' +
+                '<h3>' + echapper(evenement.titre) + '</h3>' +
                 '<span class="badge">' + evenement.status + '</span>' +
                 '</div>' +
-                '<p class="description-evenement">' + (evenement.description || 'Aucune description.') + '</p>' +
+                '<p class="description-evenement">' + echapper(evenement.description || 'Aucune description.') + '</p>' +
                 '</div>' +
                 '<div>' +
                 '<div class="infos-evenement">' +
