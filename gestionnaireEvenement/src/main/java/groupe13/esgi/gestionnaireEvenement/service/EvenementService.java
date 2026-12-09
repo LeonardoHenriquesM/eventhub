@@ -42,7 +42,7 @@ public class EvenementService {
 
     @Transactional
             public EvenementDTO update(Long id, EvenementDTO dto){
-        Evenement evenement = evenementRepository.findById(id).orElseThrow(() -> new ExceptionRessourcePasTrouve(""));
+        Evenement evenement = evenementRepository.findById(id).orElseThrow(() -> new ExceptionRessourcePasTrouve("L'id permet pas de trouver l'événement" + id));
 
         evenement.setTitre(dto.titre());
         evenement.setDescription(dto.description());
