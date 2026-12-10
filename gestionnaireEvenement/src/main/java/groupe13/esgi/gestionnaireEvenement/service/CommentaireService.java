@@ -1,17 +1,21 @@
 package groupe13.esgi.gestionnaireEvenement.service;
 
 import groupe13.esgi.gestionnaireEvenement.dto.CommentaireDTO;
+import groupe13.esgi.gestionnaireEvenement.mapper.CommentaireMapper;
 import groupe13.esgi.gestionnaireEvenement.exception.ExceptionRessourcePasTrouve;
 import groupe13.esgi.gestionnaireEvenement.model.Evenement;
-import groupe13.esgi.gestionnaireEvenement.model.EvenementCommentaire;
+import groupe13.esgi.gestionnaireEvenement.model.Commentaire;
 import groupe13.esgi.gestionnaireEvenement.repository.CommentaireRepository;
 import groupe13.esgi.gestionnaireEvenement.repository.EvenementRepository;
+
+import lombok.extern.slf4j.Slf4j;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
+import java.util.ArrayList;
 import java.util.List;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
@@ -19,15 +23,19 @@ public class CommentaireService {
 
     private final CommentaireRepository commentaireRepository;
     private final EvenementRepository evenementRepository;
+    private final CommentaireMapper commentaireMapper;
 
     public List<CommentaireDTO> findByEvenementId(Long evenementId) {
         if (!evenementRepository.existsById(evenementId)) {
             throw new ExceptionRessourcePasTrouve("Événement introuvable avec l'id : " + evenementId);
         }
-        return commentaireRepository.findByEvenementId(evenementId)
-                .stream()
-                .map(this::toDTO)
-                .toList();
+        List<Commentaire> commentaire = commentaireRepository.findByEvenementId(evenementId);
+        List<CommentaireDTO> listeCommentairesDTO = new ArrayList<>();
+        for (Commentaire c : commentaire) {
+            listeCommentairesDTO.add(commentaireMapper.toDTO(c));
+        }
+
+        return listeCommentairesDTO;
     }
 
     @Transactional
@@ -35,46 +43,28 @@ public class CommentaireService {
         Evenement evenement = evenementRepository.findById(evenementId)
                 .orElseThrow(() -> new ExceptionRessourcePasTrouve("Événement introuvable avec l'id : " + evenementId));
 
-        EvenementCommentaire commentaire = new EvenementCommentaire();
-        commentaire.setAuteur(dto.auteur());
-        commentaire.setContenu(dto.contenu());
-        commentaire.setEvenement(evenement);
+        log.info("Création d'un commentaire par : {}", dto.auteur());
+        Commentaire commentaire = commentaireMapper.toEntity(dto, evenement);
 
-        EvenementCommentaire sauvegarde = commentaireRepository.save(commentaire);
-        return toDTO(sauvegarde);
+        Commentaire sauvegarde = commentaireRepository.save(commentaire);
+        return commentaireMapper.toDTO(sauvegarde);
     }
 
     @Transactional
     public CommentaireDTO update(Long id, CommentaireDTO dto) {
-        EvenementCommentaire commentaire = commentaireRepository.findById(id)
+        Commentaire commentaire = commentaireRepository.findById(id)
                 .orElseThrow(() -> new ExceptionRessourcePasTrouve("Commentaire introuvable : " + id));
 
-        commentaire.setAuteur(dto.auteur());
-        commentaire.setContenu(dto.contenu());
+        commentaireMapper.miseAJourEntite(commentaire, dto);
 
-        if (dto.evenementId() != null) {
-            Evenement evenement = evenementRepository.findById(dto.evenementId())
-                    .orElseThrow(() -> new ExceptionRessourcePasTrouve("Événement introuvable : " + dto.evenementId()));
-            commentaire.setEvenement(evenement);
-        }
-
-        return toDTO(commentaireRepository.save(commentaire));
+        Commentaire sauvegarde = commentaireRepository.save(commentaire);
+        return commentaireMapper.toDTO(sauvegarde);
     }
-
     @Transactional
     public void delete(Long id) {
         if (!commentaireRepository.existsById(id)) {
             throw new ExceptionRessourcePasTrouve("Commentaire introuvable avec l'id : " + id);
         }
         commentaireRepository.deleteById(id);
-    }
-
-    private CommentaireDTO toDTO(EvenementCommentaire c) {
-        return new CommentaireDTO(
-                c.getId(),
-                c.getAuteur(),
-                c.getContenu(),
-                c.getEvenement().getId()
-        );
     }
 }
