@@ -27,4 +27,12 @@ public class EvenementMapper {
         evenement.setStatus(dto.status());
         return evenement;
     }
+
+    public void miseAJourEntite(Evenement evenement , EvenementDTO dto){
+        evenement.setTitre(dto.titre());
+        evenement.setDescription(dto.description());
+        evenement.setDateEvenement(dto.dateEvenement());
+        evenement.setPrix(dto.prix());
+        evenement.setStatus(dto.status());
+    }
 }

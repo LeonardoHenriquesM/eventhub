@@ -11,7 +11,7 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 
-public class EvenementCommentaire {
+public class Commentaire {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

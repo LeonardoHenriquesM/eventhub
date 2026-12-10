@@ -1,17 +1,19 @@
 package groupe13.esgi.gestionnaireEvenement.service;
 
-import groupe13.esgi.gestionnaireEvenement.dto.EvenementDTO;
 import groupe13.esgi.gestionnaireEvenement.exception.ExceptionRessourcePasTrouve;
+import groupe13.esgi.gestionnaireEvenement.repository.EvenementRepository;
+import groupe13.esgi.gestionnaireEvenement.mapper.EvenementMapper;
+import groupe13.esgi.gestionnaireEvenement.dto.EvenementDTO;
 import groupe13.esgi.gestionnaireEvenement.model.Evenement;
 import groupe13.esgi.gestionnaireEvenement.model.Utilisateur;
-import groupe13.esgi.gestionnaireEvenement.repository.EvenementRepository;
+
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.util.HashSet;
 import java.util.List;
+import java.util.ArrayList;
 
 @Slf4j
 @Service
@@ -20,18 +22,23 @@ import java.util.List;
 public class EvenementService {
 
     private final EvenementRepository evenementRepository;
+    private final EvenementMapper evenementMapper;
 
     public List<EvenementDTO> findAll() {
-        return evenementRepository.findAll()
-                .stream()
-                .map(this::toDTO)
-                .toList();
+        List<Evenement> evenements = evenementRepository.findAll();
+        List<EvenementDTO> listeEvenementsDTO = new ArrayList<>();
+        for (Evenement e : evenements) {
+            listeEvenementsDTO.add(evenementMapper.toDTO(e));
+        }
+
+        return listeEvenementsDTO;
     }
 
     public EvenementDTO findById(Long id) {
-        return evenementRepository.findById(id)
-                .map(this::toDTO)
+        Evenement evenement = evenementRepository.findById(id)
                 .orElseThrow(() -> new ExceptionRessourcePasTrouve("L'id permet pas de trouver l'événement" + id));
+
+        return evenementMapper.toDTO(evenement);
     }
 
     @Transactional
@@ -47,42 +54,22 @@ public class EvenementService {
     }
 
     @Transactional
-            public EvenementDTO update(Long id, EvenementDTO dto){
-        Evenement evenement = evenementRepository.findById(id).orElseThrow(() -> new ExceptionRessourcePasTrouve("L'id permet pas de trouver l'événement" + id));
+    public EvenementDTO update(Long id, EvenementDTO dto) {
+        Evenement evenement = evenementRepository.findById(id)
+                .orElseThrow(() -> new ExceptionRessourcePasTrouve("L'id permet pas de trouver l'événement" + id));
 
-        evenement.setTitre(dto.titre());
-        evenement.setDescription(dto.description());
-        evenement.setDateEvenement(dto.dateEvenement());
-        evenement.setPrix(dto.prix());
-        evenement.setStatus(dto.status());
+        evenementMapper.miseAJourEntite(evenement, dto);
 
         Evenement sauvegarde = evenementRepository.save(evenement);
-        return toDTO(sauvegarde);
+        return evenementMapper.toDTO(sauvegarde);
     }
 
     @Transactional
     public EvenementDTO create(EvenementDTO dto) {
         log.info("Création de l'événement : {}", dto.titre());
-
-        Evenement evenement = new Evenement();
-        evenement.setTitre(dto.titre());
-        evenement.setDescription(dto.description());
-        evenement.setDateEvenement(dto.dateEvenement());
-        evenement.setPrix(dto.prix());
-        evenement.setStatus(dto.status());
+        Evenement evenement = evenementMapper.toEntity(dto);
 
         Evenement sauvegarde = evenementRepository.save(evenement);
-        return toDTO(sauvegarde);
-    }
-
-    private EvenementDTO toDTO(Evenement e) {
-        return new EvenementDTO(
-                e.getId(),
-                e.getTitre(),
-                e.getDescription(),
-                e.getDateEvenement(),
-                e.getPrix(),
-                e.getStatus()
-        );
+        return evenementMapper.toDTO(sauvegarde);
     }
 }

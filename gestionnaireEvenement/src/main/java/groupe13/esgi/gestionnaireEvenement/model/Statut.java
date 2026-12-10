@@ -1,6 +1,6 @@
 package groupe13.esgi.gestionnaireEvenement.model;
 
-public enum EvenementStatut {
+public enum Statut {
     disponible,
     complet,
     annule,

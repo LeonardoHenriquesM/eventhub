@@ -34,18 +34,18 @@ public class Evenement {
     private double prix;
 
     @Enumerated(EnumType.STRING)
-    private EvenementStatut status;
+    private Statut status;
 
     // Pour supprimer en cascade et supprimer les commentaires sans parents (evenement)
     @OneToMany(mappedBy = "evenement", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<EvenementCommentaire> comments = new ArrayList<>();
+    private List<Commentaire> comments = new ArrayList<>();
 
-    public void ajouter_Un_Commentaire(EvenementCommentaire comment) {
+    public void ajouter_Un_Commentaire(Commentaire comment) {
         comments.add(comment);
         comment.setEvenement(this);
     }
 
-    public void supprimer_Un_Commentaire(EvenementCommentaire comment) {
+    public void supprimer_Un_Commentaire(Commentaire comment) {
         comments.remove(comment);
         comment.setEvenement(null);
     }

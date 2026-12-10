@@ -1,6 +1,6 @@
 package groupe13.esgi.gestionnaireEvenement.dto;
 
-import groupe13.esgi.gestionnaireEvenement.model.EvenementStatut;
+import groupe13.esgi.gestionnaireEvenement.model.Statut;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PositiveOrZero;
@@ -13,5 +13,5 @@ public record EvenementDTO(
         String description,
         @NotNull(message = "Date obligée") LocalDate dateEvenement,
         @PositiveOrZero(message = "Écrivez un prix valide") double prix,
-        @NotNull(message = "Statut obligé") EvenementStatut status
+        @NotNull(message = "Statut obligé") Statut status
 ) {}
