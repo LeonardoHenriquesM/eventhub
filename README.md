@@ -37,9 +37,8 @@ IMPORTANTTTTTTTTT !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 ## 3. Séparation des responsabilités
 
-**Conforme.** Aucun `Mapper` n'appelle de `Repository`. Les 3 `Service` (`EvenementService`, `CommentaireService`, `UtilisateurService`) délèguent bien toutes les conversions à leur `Mapper` injecté — plus de mapping manuel dans les services.
+**Conforme.** Aucun `Mapper` n'appelle de `Repository`. Les 3 `Service` (`EvenementService`, `CommentaireService`, `UtilisateurService`) délèguent au `Mapper` injecté — plus de mapping manuel dans les services .stream et .map que le prof voulait pas du tout.
 
----
+Dockeriser si possible ça peut etre sympa et rapide
 
-*Points 1 et 3 : aucune urgence avant la soutenance, ce sont des améliorations de cohérence, pas des bugs.*
-
+Faire un test.ps1 pour tester le n+1 requete
