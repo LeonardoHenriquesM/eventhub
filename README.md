@@ -11,20 +11,6 @@ Une api rest dev avec spring boot pour la gestion d'événements.
 ## Pour lancer le projet
 1. Démarrer l'appli dans le fichier `GestionnaireEvenementsApplication`.
 2. Utiliser l'index ou l'interface swagger pour les tests : `http://localhost:8080/index.html` / `http://localhost:8080/swagger-ui/index.html`
- 
-
-IMPORTANTTTTTTTTT !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-
-# Vérif EventHub
-
-**Projet :** EventHub (gestionnaire d'événements, Spring Boot)
-**Date :** 10/12/2026
-**Périmètre :** cohérence des noms, erreurs de compilation, séparation des responsabilités
-
-
-## Endpoints
-
-Base URL : `http://localhost:8080`
 
 | Méthode | URL | Rôle |
 |---|---|---|
@@ -33,10 +19,10 @@ Base URL : `http://localhost:8080`
 | `POST` | `/api/v1/evenements` | Créer un événement |
 | `PUT` | `/api/v1/evenements/{id}` | Modifier un événement |
 | `DELETE` | `/api/v1/evenements/{id}` | Supprimer un événement |
-| `GET` | `/api/v1/evenement/{evenementId}/commentaire` | Commentaires d'un événement |
-| `POST` | `/api/v1/evenement/{evenementId}/commentaire` | Ajouter un commentaire |
-| `PUT` | `/api/v1/commentaire/{id}` | Modifier un commentaire |
-| `DELETE` | `/api/v1/commentaire/{id}` | Supprimer un commentaire |
+| `GET` | `/api/v1/evenement/{evenementId}/commentaires` | Commentaires d'un événement |
+| `POST` | `/api/v1/evenement/{evenementId}/commentaires` | Ajouter un commentaire |
+| `PUT` | `/api/v1/commentaires/{id}` | Modifier un commentaire |
+| `DELETE` | `/api/v1/commentaires/{id}` | Supprimer un commentaire |
 | `GET` | `/api/v1/utilisateurs` | Liste des utilisateurs |
 | `POST` | `/api/v1/utilisateurs` | Créer un utilisateur |
 | `POST` | `/api/v1/utilisateurs/{id}/evenements/{evenementId}` | Inscrire un utilisateur à un événement |
