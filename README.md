@@ -21,24 +21,37 @@ IMPORTANTTTTTTTTT !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 **Date :** 10/12/2026
 **Périmètre :** cohérence des noms, erreurs de compilation, séparation des responsabilités
 
----
 
-## 1. Cohérence des noms
-
-| Fichier | Problème | Correction minimale |
-|---|---|---|
-| `model/Evenement.java`, `dto/EvenementDTO.java` | Le champ s'appelle `status` (anglais) alors que l'enum est `Statut` (français) et que tout le reste du projet est en français (`titre`, `prix`, `auteur`, `contenu`, `nom`). | Renommer le champ/accesseur en `statut` partout (modèle, DTO, mapper, service, controller) — et mettre à jour la clé JSON lue par `index.html` si tu fais ce changement. |
-| `controller/CommentaireController.java` | Routes au singulier (`/evenement/{id}/commentaire`, `/commentaire/{id}`) alors que les autres contrôleurs sont au pluriel (`/evenements`, `/utilisateurs`). | Renommer en `/evenements/{id}/commentaires` et `/commentaires/{id}` (penser à adapter les appels `fetch` dans `index.html`). |
-| `model/Commentaire.java` | `@Table(name = "evenement_commentaire")` a gardé l'ancien nom de table d'avant le renommage de la classe (`EvenementCommentaire` → `Commentaire`). | Cosmétique, sans risque. Renommer en `commentaire` uniquement si tu veux que ce soit propre. |
-
-## 2. Erreurs de compilation / appels cassés
-
-**Rien trouvé.** Tous les appels à `evenementRepository`, `commentaireRepository`, `utilisateurRepository` et aux 3 mappers correspondent à des méthodes existantes. Les injections se font par constructeur (aucun appel statique), aucun import manquant.
-
-## 3. Séparation des responsabilités
-
-**Conforme.** Aucun `Mapper` n'appelle de `Repository`. Les 3 `Service` (`EvenementService`, `CommentaireService`, `UtilisateurService`) délèguent au `Mapper` injecté — plus de mapping manuel dans les services .stream et .map que le prof voulait pas du tout.
-
-Dockeriser si possible ça peut etre sympa et rapide
-
-Faire un test.ps1 pour tester le n+1 requete
+┌─────────┬────────────────────────────────────────────────────┬────────────────────────────────────────┐
+│ Méthode │                        URL                         │                  Rôle                  │
+├─────────┼────────────────────────────────────────────────────┼────────────────────────────────────────┤
+│ GET     │ /api/v1/evenements                                 │ Liste des événements                   │
+├─────────┼────────────────────────────────────────────────────┼────────────────────────────────────────┤
+│ GET     │ /api/v1/evenements/{id}                            │ Un événement                           │
+├─────────┼────────────────────────────────────────────────────┼────────────────────────────────────────┤
+│ POST    │ /api/v1/evenements                                 │ Créer un événement                     │
+├─────────┼────────────────────────────────────────────────────┼────────────────────────────────────────┤
+│ PUT     │ /api/v1/evenements/{id}                            │ Modifier un événement                  │
+├─────────┼────────────────────────────────────────────────────┼────────────────────────────────────────┤
+│ DELETE  │ /api/v1/evenements/{id}                            │ Supprimer un événement                 │
+├─────────┼────────────────────────────────────────────────────┼────────────────────────────────────────┤
+│ GET     │ /api/v1/evenement/{evenementId}/commentaire        │ Commentaires d'un événement            │
+├─────────┼────────────────────────────────────────────────────┼────────────────────────────────────────┤
+│ POST    │ /api/v1/evenement/{evenementId}/commentaire        │ Ajouter un commentaire                 │
+├─────────┼────────────────────────────────────────────────────┼────────────────────────────────────────┤
+│ PUT     │ /api/v1/commentaire/{id}                           │ Modifier un commentaire                │
+├─────────┼────────────────────────────────────────────────────┼────────────────────────────────────────┤
+│ DELETE  │ /api/v1/commentaire/{id}                           │ Supprimer un commentaire               │
+├─────────┼────────────────────────────────────────────────────┼────────────────────────────────────────┤
+│ GET     │ /api/v1/utilisateurs                               │ Liste des utilisateurs                 │
+├─────────┼────────────────────────────────────────────────────┼────────────────────────────────────────┤
+│ POST    │ /api/v1/utilisateurs                               │ Créer un utilisateur                   │
+├─────────┼────────────────────────────────────────────────────┼────────────────────────────────────────┤
+│ POST    │ /api/v1/utilisateurs/{id}/evenements/{evenementId} │ Inscrire un utilisateur à un événement │
+├─────────┼────────────────────────────────────────────────────┼────────────────────────────────────────┤
+│ DELETE  │ /api/v1/utilisateurs/{id}/evenements/{evenementId} │ Désinscrire un utilisateur             │
+├─────────┼────────────────────────────────────────────────────┼────────────────────────────────────────┤
+│ GET     │ /api/v1/utilisateurs/{id}/evenements               │ Événements d'un utilisateur            │
+├─────────┼────────────────────────────────────────────────────┼────────────────────────────────────────┤
+│ GET     │ /api/v1/evenements/{evenementId}/participants      │ Participants d'un événement            │
+└─────────┴────────────────────────────────────────────────────┴────────────────────────────────────────┘
