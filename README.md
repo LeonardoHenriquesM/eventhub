@@ -22,36 +22,24 @@ IMPORTANTTTTTTTTT !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 **Périmètre :** cohérence des noms, erreurs de compilation, séparation des responsabilités
 
 
-┌─────────┬────────────────────────────────────────────────────┬────────────────────────────────────────┐
-│ Méthode │                        URL                         │                  Rôle                  │
-├─────────┼────────────────────────────────────────────────────┼────────────────────────────────────────┤
-│ GET     │ /api/v1/evenements                                 │ Liste des événements                   │
-├─────────┼────────────────────────────────────────────────────┼────────────────────────────────────────┤
-│ GET     │ /api/v1/evenements/{id}                            │ Un événement                           │
-├─────────┼────────────────────────────────────────────────────┼────────────────────────────────────────┤
-│ POST    │ /api/v1/evenements                                 │ Créer un événement                     │
-├─────────┼────────────────────────────────────────────────────┼────────────────────────────────────────┤
-│ PUT     │ /api/v1/evenements/{id}                            │ Modifier un événement                  │
-├─────────┼────────────────────────────────────────────────────┼────────────────────────────────────────┤
-│ DELETE  │ /api/v1/evenements/{id}                            │ Supprimer un événement                 │
-├─────────┼────────────────────────────────────────────────────┼────────────────────────────────────────┤
-│ GET     │ /api/v1/evenement/{evenementId}/commentaire        │ Commentaires d'un événement            │
-├─────────┼────────────────────────────────────────────────────┼────────────────────────────────────────┤
-│ POST    │ /api/v1/evenement/{evenementId}/commentaire        │ Ajouter un commentaire                 │
-├─────────┼────────────────────────────────────────────────────┼────────────────────────────────────────┤
-│ PUT     │ /api/v1/commentaire/{id}                           │ Modifier un commentaire                │
-├─────────┼────────────────────────────────────────────────────┼────────────────────────────────────────┤
-│ DELETE  │ /api/v1/commentaire/{id}                           │ Supprimer un commentaire               │
-├─────────┼────────────────────────────────────────────────────┼────────────────────────────────────────┤
-│ GET     │ /api/v1/utilisateurs                               │ Liste des utilisateurs                 │
-├─────────┼────────────────────────────────────────────────────┼────────────────────────────────────────┤
-│ POST    │ /api/v1/utilisateurs                               │ Créer un utilisateur                   │
-├─────────┼────────────────────────────────────────────────────┼────────────────────────────────────────┤
-│ POST    │ /api/v1/utilisateurs/{id}/evenements/{evenementId} │ Inscrire un utilisateur à un événement │
-├─────────┼────────────────────────────────────────────────────┼────────────────────────────────────────┤
-│ DELETE  │ /api/v1/utilisateurs/{id}/evenements/{evenementId} │ Désinscrire un utilisateur             │
-├─────────┼────────────────────────────────────────────────────┼────────────────────────────────────────┤
-│ GET     │ /api/v1/utilisateurs/{id}/evenements               │ Événements d'un utilisateur            │
-├─────────┼────────────────────────────────────────────────────┼────────────────────────────────────────┤
-│ GET     │ /api/v1/evenements/{evenementId}/participants      │ Participants d'un événement            │
-└─────────┴────────────────────────────────────────────────────┴────────────────────────────────────────┘
+## Endpoints
+
+Base URL : `http://localhost:8080`
+
+| Méthode | URL | Rôle |
+|---|---|---|
+| `GET` | `/api/v1/evenements` | Liste des événements |
+| `GET` | `/api/v1/evenements/{id}` | Un événement |
+| `POST` | `/api/v1/evenements` | Créer un événement |
+| `PUT` | `/api/v1/evenements/{id}` | Modifier un événement |
+| `DELETE` | `/api/v1/evenements/{id}` | Supprimer un événement |
+| `GET` | `/api/v1/evenement/{evenementId}/commentaire` | Commentaires d'un événement |
+| `POST` | `/api/v1/evenement/{evenementId}/commentaire` | Ajouter un commentaire |
+| `PUT` | `/api/v1/commentaire/{id}` | Modifier un commentaire |
+| `DELETE` | `/api/v1/commentaire/{id}` | Supprimer un commentaire |
+| `GET` | `/api/v1/utilisateurs` | Liste des utilisateurs |
+| `POST` | `/api/v1/utilisateurs` | Créer un utilisateur |
+| `POST` | `/api/v1/utilisateurs/{id}/evenements/{evenementId}` | Inscrire un utilisateur à un événement |
+| `DELETE` | `/api/v1/utilisateurs/{id}/evenements/{evenementId}` | Désinscrire un utilisateur |
+| `GET` | `/api/v1/utilisateurs/{id}/evenements` | Événements d'un utilisateur |
+| `GET` | `/api/v1/evenements/{evenementId}/participants` | Participants d'un événement |
