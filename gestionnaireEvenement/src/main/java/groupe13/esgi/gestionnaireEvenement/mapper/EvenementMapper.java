@@ -14,7 +14,7 @@ public class EvenementMapper {
                 e.getDescription(),
                 e.getDateEvenement(),
                 e.getPrix(),
-                e.getStatus()
+                e.getStatut()
         );
     }
 
@@ -24,7 +24,7 @@ public class EvenementMapper {
         evenement.setDescription(dto.description());
         evenement.setDateEvenement(dto.dateEvenement());
         evenement.setPrix(dto.prix());
-        evenement.setStatus(dto.status());
+        evenement.setStatut(dto.statut());
         return evenement;
     }
 
@@ -33,6 +33,6 @@ public class EvenementMapper {
         evenement.setDescription(dto.description());
         evenement.setDateEvenement(dto.dateEvenement());
         evenement.setPrix(dto.prix());
-        evenement.setStatus(dto.status());
+        evenement.setStatut(dto.statut());
     }
 }

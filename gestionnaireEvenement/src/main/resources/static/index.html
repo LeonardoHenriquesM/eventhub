@@ -75,7 +75,7 @@
                 '<div>' +
                 '<div class="haut-carte">' +
                 '<h3>' + echapper(evenement.titre) + '</h3>' +
-                '<span class="badge">' + evenement.status + '</span>' +
+                '<span class="badge">' + evenement.statut + '</span>' +
                 '</div>' +
                 '<p class="description-evenement">' + echapper(evenement.description || 'Aucune description.') + '</p>' +
                 '</div>' +
@@ -110,7 +110,7 @@
             description: document.getElementById('description').value,
             dateEvenement: document.getElementById('date').value,
             prix: parseFloat(document.getElementById('prix').value),
-            status: document.getElementById('statut').value
+            statut: document.getElementById('statut').value
         };
 
         await fetch('/api/v1/evenements', {
