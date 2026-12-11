@@ -12,8 +12,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/evenements")
-@CrossOrigin(origins = "*") // Pour CORS avec l'index
-
 public class EvenementController {
 
     private final EvenementService service;
