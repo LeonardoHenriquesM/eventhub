@@ -18,22 +18,22 @@ public class CommentaireController {
 
     private final CommentaireService commentaireService;
 
-    @GetMapping("/evenement/{evenementId}/commentaire")
+    @GetMapping("/evenement/{evenementId}/commentaires")
     public ResponseEntity<ReponseApi<List<CommentaireDTO>>> findByEvenementId(@PathVariable Long evenementId) {
         List<CommentaireDTO> comments = commentaireService.findByEvenementId(evenementId);
         return ResponseEntity.ok(ReponseApi.de("Liste des commentaires", comments));
     }
 
-    @PostMapping("/evenement/{evenementId}/commentaire")
+    @PostMapping("/evenement/{evenementId}/commentaires")
     public ResponseEntity<ReponseApi<CommentaireDTO>> create(
             @PathVariable Long evenementId,
             @Valid @RequestBody CommentaireDTO dto) {
         CommentaireDTO created = commentaireService.create(evenementId, dto);
-        URI location = URI.create("/api/v1/commentaire/" + created.id());
+        URI location = URI.create("/api/v1/commentaires/" + created.id());
         return ResponseEntity.created(location).body(ReponseApi.de("Commentaire ajouté", created));
     }
 
-    @PutMapping("/commentaire/{id}")
+    @PutMapping("/commentaires/{id}")
     public ResponseEntity<ReponseApi<CommentaireDTO>> update(
             @PathVariable Long id,
             @Valid @RequestBody CommentaireDTO dto) {
@@ -41,7 +41,7 @@ public class CommentaireController {
         return ResponseEntity.ok(ReponseApi.de("Commentaire mis à jour", updated));
     }
 
-    @DeleteMapping("/commentaire/{id}")
+    @DeleteMapping("/commentaires/{id}")
     public ResponseEntity<ReponseApi<Void>> delete(@PathVariable Long id) {
         commentaireService.delete(id);
         return ResponseEntity.ok(ReponseApi.de("Commentaire supprimé", null));

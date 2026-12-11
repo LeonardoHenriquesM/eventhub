@@ -56,7 +56,7 @@
 
         for (let i = 0; i < evenements.length; i++) {
             const evenement = evenements[i];
-            const reponseCom = await fetch('/api/v1/evenement/' + evenement.id + '/commentaire');
+            const reponseCom = await fetch('/api/v1/evenement/' + evenement.id + '/commentaires');
             const resultatCom = await reponseCom.json();
             const commentaires = resultatCom.donnees || resultatCom || [];
             let htmlCommentaires = '';
@@ -140,7 +140,7 @@
             contenu: document.getElementById('contenu-' + idEvenement).value
         };
 
-        await fetch('/api/v1/evenement/' + idEvenement + '/commentaire', {
+        await fetch('/api/v1/evenement/' + idEvenement + '/commentaires', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(nouveauCommentaire)
@@ -150,7 +150,7 @@
     }
 
     async function supprimerCommentaire(idCommentaire) {
-        await fetch('/api/v1/commentaire/' + idCommentaire, {
+        await fetch('/api/v1/commentaires/' + idCommentaire, {
             method: 'DELETE'
         });
         await afficherEvenements();

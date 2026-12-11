@@ -34,7 +34,7 @@ public class Evenement {
     private double prix;
 
     @Enumerated(EnumType.STRING)
-    private Statut status;
+    private Statut statut;
 
     // Pour supprimer en cascade et supprimer les commentaires sans parents (evenement)
     @OneToMany(mappedBy = "evenement", cascade = CascadeType.ALL, orphanRemoval = true)

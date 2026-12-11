@@ -17,13 +17,4 @@ public class GestionnaireExceptions {
         return ResponseEntity.status(HttpStatus.NOT_FOUND)
                 .body(ReponseApi.de(ex.getMessage(), null));
     }
-
-    @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ReponseApi<Void>> handleValidation(MethodArgumentNotValidException ex) {
-        String msg = ex.getBindingResult().getFieldErrors().stream()
-                .map(e -> e.getField() + ": " + e.getDefaultMessage())
-                .collect(Collectors.joining(", "));
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-                .body(ReponseApi.de(msg, null));
-    }
 }

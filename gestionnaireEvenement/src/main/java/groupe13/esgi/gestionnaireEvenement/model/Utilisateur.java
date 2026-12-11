@@ -22,7 +22,8 @@ public class Utilisateur {
     @Column(nullable = false)
     private String nom;
 
-    @ManyToMany
+
+    @ManyToMany(fetch = FetchType.LAZY)
     @JoinTable(
             name = "participation",
             joinColumns = @JoinColumn(name = "utilisateur_id"),
